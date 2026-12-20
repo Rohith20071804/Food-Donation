@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "FoodBridge – Food Waste Reduction and Food Donation Management System",
   "private": true,
+  "workspaces": [
+    "client"
+  ],
   "scripts": {
     "dev": "concurrently -n SERVER,CLIENT -c green,amber \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "node --watch server/index.js",
