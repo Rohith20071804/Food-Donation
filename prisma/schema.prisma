@@ -1,0 +1,218 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  role         String   // donor | ngo | recipient | admin
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  phone        String
+  address      String   @default("")
+  area         String   @default("")
+  pinCode      String   @default("")
+  latitude     Float?
+  longitude    Float?
+  status       String   @default("active") // active | paused | pending
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  donorProfile     DonorProfile?
+  ngoProfile       NgoProfile?
+  recipientProfile RecipientProfile?
+
+  donations         Donation[]         @relation("DonorDonations")
+  acceptedDonations Donation[]         @relation("NgoDonations")
+  requests          RecipientRequest[] @relation("RecipientRequests")
+  matchedRequests   RecipientRequest[] @relation("NgoRequests")
+  notifications     Notification[]
+  reports           ReportIssue[]
+  resetTokens       PasswordResetToken[]
+}
+
+model DonorProfile {
+  id               String  @id @default(cuid())
+  userId           String  @unique
+  user             User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  donorType        String
+  organizationName String?
+}
+
+model NgoProfile {
+  id                 String    @id @default(cuid())
+  userId             String    @unique
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ngoName            String
+  registrationNumber String    @unique
+  orgType            String
+  yearEstablished    String
+  contactPersonName  String
+  officeAddress      String
+  areasServed        String
+  pickupCapacity     String?
+  certFilePath       String?
+  idFilePath         String?
+  verificationStatus String    @default("submitted") // submitted | under_review | approved | more_info_needed | rejected
+  adminChecklistJson String?
+  internalNotes      String?
+  decisionReason     String?
+  reviewedAt         DateTime?
+}
+
+model RecipientProfile {
+  id                 String  @id @default(cuid())
+  userId             String  @unique
+  user               User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  defaultPeopleCount Int     @default(1)
+  foodPreference     String?
+  specialNeeds       String?
+}
+
+model Donation {
+  id                       String    @id @default(cuid())
+  code                     String    @unique
+  donorId                  String
+  donor                    User      @relation("DonorDonations", fields: [donorId], references: [id], onDelete: Cascade)
+  acceptedNgoId            String?
+  acceptedNgo              User?     @relation("NgoDonations", fields: [acceptedNgoId], references: [id], onDelete: SetNull)
+  foodName                 String
+  foodCategory             String
+  foodType                 String
+  quantity                 String
+  unit                     String
+  preparedAt               DateTime
+  safeToEatUntil           DateTime
+  storageCondition         String
+  allergens                String    @default("")
+  photoPath                String?
+  pickupAddress            String
+  pickupArea               String
+  pickupPin                String    @default("")
+  latitude                 Float?
+  longitude                Float?
+  pickupWindowStart        DateTime
+  pickupWindowEnd          DateTime
+  contactPerson            String
+  contactPhone             String
+  packaging                String
+  specialInstructions      String?
+  safetyChecklistConfirmed Boolean   @default(false)
+  isDraft                  Boolean   @default(false)
+  status                   String    @default("Pending")
+  statusNote               String?
+  listedAt                 DateTime  @default(now())
+  acceptedAt               DateTime?
+  onTheWayAt               DateTime?
+  collectedAt              DateTime?
+  deliveredAt              DateTime?
+  cancelledAt              DateTime?
+  expiredAt                DateTime?
+  isDemo                   Boolean   @default(false)
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+
+  reports                  ReportIssue[]
+}
+
+model RecipientRequest {
+  id             String   @id @default(cuid())
+  code           String   @unique
+  recipientId    String
+  recipient      User     @relation("RecipientRequests", fields: [recipientId], references: [id], onDelete: Cascade)
+  matchedNgoId   String?
+  matchedNgo     User?    @relation("NgoRequests", fields: [matchedNgoId], references: [id], onDelete: SetNull)
+  peopleCount    Int
+  peopleNotes    String?
+  neededWhen     String
+  neededDate     DateTime
+  area           String
+  pinCode        String   @default("")
+  latitude       Float?
+  longitude      Float?
+  foodPreference String?
+  notes          String?
+  status         String   @default("Request Received")
+  statusNote     String?
+  isDemo         Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  message     String
+  isRead      Boolean  @default(false)
+  relatedType String?
+  relatedId   String?
+  createdAt   DateTime @default(now())
+}
+
+model EmailOutbox {
+  id          String   @id @default(cuid())
+  toEmail     String
+  subject     String
+  body        String
+  templateKey String
+  status      String   @default("sent_mock")
+  createdAt   DateTime @default(now())
+}
+
+model ReportIssue {
+  id           String    @id @default(cuid())
+  code         String    @unique
+  reportedById String
+  reportedBy   User      @relation(fields: [reportedById], references: [id], onDelete: Cascade)
+  donationId   String?
+  donation     Donation? @relation(fields: [donationId], references: [id], onDelete: SetNull)
+  type         String
+  description  String
+  status       String    @default("Open")
+  adminNotes   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model ContactMessage {
+  id         String   @id @default(cuid())
+  name       String
+  email      String
+  phone      String?
+  senderRole String
+  subject    String
+  message    String
+  status     String   @default("New")
+  createdAt  DateTime @default(now())
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model CompostRequest {
+  id              String   @id @default(cuid())
+  batchCode       String   @unique
+  foodDescription String
+  weightKg        Float
+  area            String
+  method          String
+  contactName     String
+  contactPhone    String
+  status          String   @default("Scheduled")
+  createdAt       DateTime @default(now())
+}

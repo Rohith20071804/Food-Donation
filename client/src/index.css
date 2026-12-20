@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #15120f;
+  --surface: #201a15;
+  --surface-2: #2b231c;
+  --primary: #5b8c69;
+  --accent: #d97742;
+  --text: #faf5ef;
+  --muted: #d6cbbd;
+  --border: rgba(214, 203, 189, 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    @apply font-sans antialiased;
+    background-image:
+      radial-gradient(60% 45% at 15% 0%, rgba(91, 140, 105, 0.14), transparent 65%),
+      radial-gradient(50% 40% at 85% 5%, rgba(217, 119, 66, 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-[#faf5ef];
+  }
+  input, select, textarea {
+    color: #faf5ef;
+  }
+  option {
+    background-color: #201a15;
+    color: #faf5ef;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#e28446];
+  }
+}
+
+.card-surface {
+  background: rgba(32, 26, 21, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  @apply rounded-2xl border border-[#d6cbbd]/20 shadow-lg shadow-black/40 text-[#faf5ef];
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#4d7c5b] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-black/40 hover:bg-[#5b8c69] active:bg-[#3d6649] transition-all disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px];
+}
+
+.btn-warm {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#d97742] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-black/40 hover:bg-[#e28446] active:bg-[#c86432] transition-all disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#2b231c] px-5 py-3 text-sm font-semibold text-[#faf5ef] border border-[#d6cbbd]/30 hover:bg-[#362c23] active:bg-[#201a15] transition-all disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px];
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#b9382c] px-5 py-3 text-sm font-semibold text-white hover:bg-[#cf4436] transition-all disabled:opacity-50 min-h-[44px];
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-[#d6cbbd]/30 bg-[#15120f] px-3.5 py-2.5 text-sm text-[#faf5ef] placeholder-[#a89a88] focus:border-[#d97742] focus:ring-2 focus:ring-[#d97742]/25 transition min-h-[44px];
+}
+
+/* Earth Theme High-Contrast Overrides (excluding Leaflet map containers) */
+.bg-white:not(.leaflet-container *),
+.bg-white\/95:not(.leaflet-container *),
+.bg-white\/90:not(.leaflet-container *) {
+  background-color: rgba(32, 26, 21, 0.94) !important;
+  color: #faf5ef !important;
+}
+
+.bg-stone-50:not(.leaflet-container *),
+.bg-stone-100:not(.leaflet-container *),
+.bg-slate-50:not(.leaflet-container *),
+.bg-slate-100:not(.leaflet-container *),
+.bg-gray-50:not(.leaflet-container *),
+.bg-gray-100:not(.leaflet-container *),
+.bg-cream-50:not(.leaflet-container *),
+.bg-cream-100:not(.leaflet-container *),
+.bg-cream-200:not(.leaflet-container *) {
+  background-color: rgba(43, 35, 28, 0.88) !important;
+  color: #faf5ef !important;
+}
+
+.from-brand-50:not(.leaflet-container *),
+.from-cream-50:not(.leaflet-container *) {
+  --tw-gradient-from: rgba(91, 140, 105, 0.16) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgba(21, 18, 15, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.via-cream-50:not(.leaflet-container *) {
+  --tw-gradient-to: rgba(21, 18, 15, 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(21, 18, 15, 0.96) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+.to-cream-50:not(.leaflet-container *),
+.to-cream-100:not(.leaflet-container *) {
+  --tw-gradient-to: #15120f var(--tw-gradient-to-position) !important;
+}
+
+.bg-brand-50:not(.leaflet-container *),
+.bg-brand-100:not(.leaflet-container *),
+.bg-emerald-50:not(.leaflet-container *),
+.bg-emerald-100:not(.leaflet-container *),
+.bg-green-50:not(.leaflet-container *),
+.bg-green-100:not(.leaflet-container *) {
+  background-color: rgba(91, 140, 105, 0.22) !important;
+  color: #cde4d3 !important;
+}
+
+.bg-warm-50:not(.leaflet-container *),
+.bg-warm-100:not(.leaflet-container *),
+.bg-amber-50:not(.leaflet-container *),
+.bg-amber-100:not(.leaflet-container *),
+.bg-yellow-50:not(.leaflet-container *),
+.bg-yellow-100:not(.leaflet-container *) {
+  background-color: rgba(217, 119, 66, 0.22) !important;
+  color: #f8d8c0 !important;
+}
+
+.bg-red-50:not(.leaflet-container *),
+.bg-red-100:not(.leaflet-container *),
+.bg-rose-50:not(.leaflet-container *),
+.bg-rose-100:not(.leaflet-container *) {
+  background-color: rgba(185, 56, 44, 0.22) !important;
+  color: #f7c3bd !important;
+}
+
+.bg-blue-50:not(.leaflet-container *),
+.bg-blue-100:not(.leaflet-container *),
+.bg-sky-50:not(.leaflet-container *),
+.bg-sky-100:not(.leaflet-container *) {
+  background-color: rgba(196, 154, 108, 0.2) !important;
+  color: #f3e4d0 !important;
+}
+
+.text-stone-900:not(.leaflet-container *),
+.text-stone-800:not(.leaflet-container *),
+.text-slate-900:not(.leaflet-container *),
+.text-slate-800:not(.leaflet-container *),
+.text-gray-900:not(.leaflet-container *),
+.text-gray-800:not(.leaflet-container *),
+.text-black:not(.leaflet-container *) {
+  color: #faf5ef !important;
+}
+
+.text-stone-700:not(.leaflet-container *),
+.text-stone-600:not(.leaflet-container *),
+.text-slate-700:not(.leaflet-container *),
+.text-slate-600:not(.leaflet-container *),
+.text-gray-700:not(.leaflet-container *),
+.text-gray-600:not(.leaflet-container *) {
+  color: #e6ddd1 !important;
+}
+
+.text-stone-500:not(.leaflet-container *),
+.text-stone-400:not(.leaflet-container *),
+.text-slate-500:not(.leaflet-container *),
+.text-gray-500:not(.leaflet-container *) {
+  color: #c8bba9 !important;
+}
+
+.text-brand-600:not(.leaflet-container *),
+.text-brand-700:not(.leaflet-container *),
+.text-brand-800:not(.leaflet-container *),
+.text-brand-900:not(.leaflet-container *),
+.text-emerald-700:not(.leaflet-container *),
+.text-emerald-800:not(.leaflet-container *),
+.text-green-700:not(.leaflet-container *),
+.text-green-800:not(.leaflet-container *) {
+  color: #9ed0ac !important;
+}
+
+.text-warm-600:not(.leaflet-container *),
+.text-warm-700:not(.leaflet-container *),
+.text-warm-800:not(.leaflet-container *),
+.text-amber-700:not(.leaflet-container *),
+.text-amber-800:not(.leaflet-container *) {
+  color: #f3b183 !important;
+}
+
+.text-red-700:not(.leaflet-container *),
+.text-red-800:not(.leaflet-container *),
+.text-rose-700:not(.leaflet-container *),
+.text-rose-800:not(.leaflet-container *) {
+  color: #f5a89f !important;
+}
+
+.text-blue-700:not(.leaflet-container *),
+.text-blue-800:not(.leaflet-container *) {
+  color: #e7cda9 !important;
+}
+
+.border-stone-200:not(.leaflet-container *),
+.border-stone-200\/80:not(.leaflet-container *),
+.border-stone-300:not(.leaflet-container *),
+.border-slate-200:not(.leaflet-container *),
+.border-gray-200:not(.leaflet-container *) {
+  border-color: rgba(214, 203, 189, 0.24) !important;
+}

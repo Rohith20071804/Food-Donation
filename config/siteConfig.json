@@ -1,0 +1,21 @@
+{
+  "organizationName": "[Organization name]",
+  "supportEmail": "[support email]",
+  "privacyEmail": "[privacy email]",
+  "contactEmail": "[email]",
+  "phoneNumber": "[phone number]",
+  "officeAddress": "[office address]",
+  "workingHours": "[days and hours]",
+  "privacyLastUpdated": "[date]",
+  "termsLastUpdated": "[date]",
+  "analyticsNote": "[if you use analytics]",
+  "securityMeasures": "[password protection and restricted access]",
+  "retentionPeriod": "[add retention period]",
+  "minorsPolicy": "[Adjust if minors may use the platform with guardian consent.]",
+  "platformRoleNote": "[Edit if this changes.]",
+  "minimumAge": "[age]",
+  "governingLaw": "[country/state]",
+  "freeToUseNote": "[Confirm before publishing.]",
+  "legalReviewFoodSafetyNote": "[Have this section reviewed by a lawyer.]",
+  "legalReviewLiabilityNote": "[Have this section reviewed by a lawyer.]"
+}
